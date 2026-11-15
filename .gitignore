@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+
+# Runtime data (uploaded datasets, trained models, reports, database)
+storage/datasets/*
+storage/models/*
+storage/reports/*
+storage/experiments/*
+storage/tmp/
+storage/*.db*
+!storage/**/.gitkeep
+
+# Downloaded real dataset (re-create with scripts/download_credit_default.py)
+examples/default_of_credit_card_clients.csv
+
+# Packaging output
+build/
+dist/
+*.spec.bak

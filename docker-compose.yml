@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: .
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTOML_STORAGE_DIR: /app/storage
+    volumes:
+      - automl_storage:/app/storage
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    command: >
+      streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+      --server.headless true --browser.gatherUsageStats false
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTOML_API_URL: http://backend:8000            # used by the Streamlit server
+      AUTOML_PUBLIC_API_URL: http://localhost:8000   # shown to the user (Swagger links)
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  automl_storage:
