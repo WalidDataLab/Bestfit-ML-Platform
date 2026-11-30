@@ -283,7 +283,7 @@ python -m pytest          # engine, API and UI tests
 
 Every push runs the tests on Linux (Python 3.11 and 3.12). The Windows workflow also builds the
 desktop application, runs an end-to-end self-test of the packaged build, and produces the installer.
-Pushing a tag such as `v1.0.0` publishes the installer as a GitHub release.
+Changing the number in [`VERSION`](VERSION) on `main` publishes a new GitHub release with the installer.
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 

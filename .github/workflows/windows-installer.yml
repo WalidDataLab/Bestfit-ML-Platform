@@ -42,9 +42,16 @@ jobs:
       - name: Version
         id: version
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT";
-          else echo "value=0.0.0-dev.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"; fi
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build installer (Inno Setup)
         shell: pwsh
@@ -61,9 +68,22 @@ jobs:
           name: BestFitML-Setup
           path: dist/BestFitML-Setup-*.exe
 
+      # A new release is published automatically when VERSION changes on main
+      # (or when a v* tag is pushed). Existing releases are never overwritten.
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.version.outputs.publish == 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.version.outputs.value }}
+          name: BestFit ML Platform ${{ steps.version.outputs.value }}
+          target_commitish: ${{ github.sha }}
           files: dist/BestFitML-Setup-*.exe
           generate_release_notes: true
+          body: |
+            ## Download
+            **BestFitML-Setup-${{ steps.version.outputs.value }}.exe** - Windows 10/11, 64-bit. No Python needed.
+
+            Run the installer, click Next → Install, then open **BestFit ML Platform** from the desktop or Start menu.
+            Windows SmartScreen may say "Windows protected your PC": click **More info → Run anyway** (the installer is not code-signed).
+
+            Prefer running from source? See the [README](https://github.com/WalidDataLab/Bestfit-ML-Platform#installation).
