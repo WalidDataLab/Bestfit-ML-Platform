@@ -93,6 +93,7 @@ def page(title: str, subtitle: str = "", show_title: bool = True) -> None:
         f"<div class='side-card'><div class='label'>Developed by</div>"
         f"<div class='name'><a href='{branding.AUTHOR_URL}' target='_blank' rel='noopener'>{branding.AUTHOR}</a></div>"
         f"{branding.PROGRAM} · {branding.SCHOOL}<br>{branding.UNIVERSITY}<br>"
+        f"Academic year {branding.ACADEMIC_YEAR}<br>"
         f"<span class='small-note'>Open source · {branding.LICENSE} License</span></div>",
         unsafe_allow_html=True)
     professors = "".join(f"<li><a href='{url}' target='_blank' rel='noopener'>{html.escape(name)}</a></li>"
@@ -112,7 +113,7 @@ def footer() -> None:
     st.markdown(
         f"<div class='footer'><span>{branding.APP_NAME} · open-source project ({branding.LICENSE} License) · "
         f"© {branding.YEAR} {branding.AUTHOR}</span>"
-        f"<span>{branding.PROGRAM} · {branding.SCHOOL} · {branding.UNIVERSITY}</span></div>",
+        f"<span>{branding.PROGRAM} · {branding.SCHOOL} · {branding.UNIVERSITY} · {branding.ACADEMIC_YEAR}</span></div>",
         unsafe_allow_html=True)
 
 

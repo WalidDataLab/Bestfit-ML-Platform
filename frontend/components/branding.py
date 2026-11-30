@@ -17,6 +17,7 @@ SCHOOL = "IAE Lyon"
 UNIVERSITY = "Université Jean Moulin Lyon 3"
 LICENSE = "MIT"
 YEAR = 2026
+ACADEMIC_YEAR = "2026–2027"
 
 PROFESSORS = [
     ("GHEDIRA GUEGAN Ons Chirine", "https://iae.univ-lyon3.fr/ghedira-guegan-ons-chirine"),

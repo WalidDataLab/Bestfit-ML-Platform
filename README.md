@@ -23,6 +23,16 @@ for predictions — from a web interface or a REST API.
 
 <img src="docs/screenshots/home.png" alt="BestFit ML Platform home page" width="900">
 
+<br>
+
+**Developed by [Walid Najjar](https://www.linkedin.com/in/walidnajjarr/)**<br>
+Master 2 HSIM · IAE Lyon — Université Jean Moulin Lyon 3 · Academic year 2026–2027
+
+**Professors:**
+[Ons Chirine Ghedira Guegan](https://iae.univ-lyon3.fr/ghedira-guegan-ons-chirine) ·
+[Béatrice Fuchs](https://www.linkedin.com/in/b%C3%A9atrice-fuchs-08965722/) ·
+[Nihel Kaboubi](https://www.linkedin.com/in/nihel-kaboubi-phd-4247aa142/)
+
 </div>
 
 ---
@@ -310,7 +320,7 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Author
 
 **[Walid Najjar](https://www.linkedin.com/in/walidnajjarr/)** — Master 2 HSIM (Human & System
-Intelligence for Management), IAE Lyon, Université Jean Moulin Lyon 3.
+Intelligence for Management), IAE Lyon, Université Jean Moulin Lyon 3, academic year 2026–2027.
 
 ### Acknowledgements
 
