@@ -15,9 +15,9 @@ for predictions — from a web interface or a REST API.
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5%2B-orange.svg)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)
-[![Tests](https://github.com/WalidDataLab/bestfit-ml-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/WalidDataLab/bestfit-ml-platform/actions/workflows/tests.yml)
+[![Tests](https://github.com/WalidDataLab/Bestfit-ML-Platform/actions/workflows/tests.yml/badge.svg)](https://github.com/WalidDataLab/Bestfit-ML-Platform/actions/workflows/tests.yml)
 
-[**Download for Windows**](https://github.com/WalidDataLab/bestfit-ml-platform/releases/latest) ·
+[**Download for Windows**](https://github.com/WalidDataLab/Bestfit-ML-Platform/releases/latest) ·
 [Features](#features) · [Screenshots](#screenshots) · [Install](#installation) ·
 [How it works](#how-it-works) · [API](#rest-api)
 
@@ -79,7 +79,7 @@ about which model is "best". BestFit does that work for you, **the same careful 
 
 ### Option 1 — Windows installer (no Python needed)
 
-1. Download **`BestFitML-Setup-x.y.z.exe`** from the [latest release](https://github.com/WalidDataLab/bestfit-ml-platform/releases/latest).
+1. Download **`BestFitML-Setup-x.y.z.exe`** from the [latest release](https://github.com/WalidDataLab/Bestfit-ML-Platform/releases/latest).
 2. Run it and click **Next → Install**. No administrator rights are needed.
 3. Open **BestFit ML Platform** from the desktop or the Start menu. Your browser opens on the app,
    and a small window lets you reopen it or quit.
@@ -95,8 +95,8 @@ Your data and models are stored in `%LOCALAPPDATA%\BestFitML`.
 Requires Python 3.11 or 3.12.
 
 ```bash
-git clone https://github.com/WalidDataLab/bestfit-ml-platform.git
-cd bestfit-ml-platform
+git clone https://github.com/WalidDataLab/Bestfit-ML-Platform.git
+cd Bestfit-ML-Platform
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt

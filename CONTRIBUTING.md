@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, ideas and pull requests are welcome.
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/WalidDataLab/bestfit-ml-platform/issues) and include:
+Open an [issue](https://github.com/WalidDataLab/Bestfit-ML-Platform/issues) and include:
 
 - what you did and what you expected,
 - the error message (on the Windows app, the log files are in `%LOCALAPPDATA%\BestFitML`),
@@ -15,8 +15,8 @@ Please do not attach confidential datasets.
 ## Development setup
 
 ```bash
-git clone https://github.com/WalidDataLab/bestfit-ml-platform.git
-cd bestfit-ml-platform
+git clone https://github.com/WalidDataLab/Bestfit-ML-Platform.git
+cd Bestfit-ML-Platform
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest
